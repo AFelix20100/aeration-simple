@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeration</title>
+</head>
+<body>
+    <h1>Faut-il aérer la pièce ?</h1>
+
+    <form id="formulaire">
+        <div class="air-interieur">
+            <h2>Air intérieur : </h2>
+            <label for="temperature-interieur">Température intérieure en °C: </label>
+            <input type="number" name="temperature-interieur" id="temperature-interieur" required step="0.1" min="-40" max="60"/>
+
+            <label for="humidite-interieur">Humidité intérieur en %</label>
+            <input type="number" name="humidite-interieur" id="humidite-interieur" required step="1" min="1" max="100"/>
+        </div>
+        <div class="air-exterieur">
+            <h2>Air extérieur : </h2>
+
+            <label for="temperature-exterieur">Température extérieure en °C</label>
+            <input type="number" name="temperature-exterieur" id="temperature-exterieur" required step="0.1" min="-40" max="60"/>
+
+            <label for="humidite-exterieur">Humidité extérieure en %</label>
+            <input type="number" name="humidite-exterieur" id="humidite-exterieur" required step="1" min="1" max="100"/>
+        </div>
+
+        <button type="submit">Calculer</button>
+    </form>
+
+    <div id="resultat"></div>
+    
+    <script src="moteur.js"></script>
+</body>
+</html>
