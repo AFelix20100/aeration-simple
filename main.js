@@ -1,5 +1,5 @@
 // main.js
-import { analyserAir, comparerAir, genererRecommandation, TYPES } from "./moteur.js";
+import { analyserAir, comparerAir, genererRecommandation } from "./moteur.js";
 
 // Formulaire
 const form = document.getElementById("formulaire");
@@ -14,17 +14,23 @@ const humiditeExterieurInput = document.getElementById("humidite-exterieur");
 
 // Résultat
 const resultat = document.getElementById("resultat");
+const conseil = document.getElementById("conseil");
+const message = document.getElementById("message");
 
 form.addEventListener("submit", (event) => {
 	event.preventDefault();
-	console.log(humiditeExterieurInput.value);
 
-	const airInterieur = analyserAir(+temperatureInterieurInput.value, +humiditeInterieurInput.value);
-	const airExterieur = analyserAir(+temperatureExterieurInput.value, +humiditeExterieurInput.value);
+	try {
+		const airInterieur = analyserAir(+temperatureInterieurInput.value, +humiditeInterieurInput.value);
+		const airExterieur = analyserAir(+temperatureExterieurInput.value, +humiditeExterieurInput.value);
 
-	const comparaison = comparerAir(airInterieur, airExterieur);
-	const recommandation = genererRecommandation(comparaison);
+		const comparaison = comparerAir(airInterieur, airExterieur);
+		const recommandation = genererRecommandation(comparaison);
 
-	resultat.textContent = recommandation.conseil
-	console.log(airInterieur, airExterieur, recommandation);
+		conseil.textContent = recommandation.conseil;
+		message.textContent = recommandation.message;
+	} catch (error) {
+		alert(error.message);
+		// TODO: Afficher le message d'erreur directement dans la div resultat pour ne pas bloquer la page.
+	}
 });
