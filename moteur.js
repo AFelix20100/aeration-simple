@@ -1,4 +1,5 @@
 // moteur.js
+import { ErreurValidation } from "./erreurs.js";
 
 /**
  * Écart minimum d'humidité absolue
@@ -117,7 +118,7 @@ export function analyserAir(temperature, humiditeRelative) {
 	const validation = validerMesures(temperature, humiditeRelative);
 
 	if (!validation.valide) {
-		throw new Error(validation.erreur);
+		throw new ErreurValidation(validation.erreur);
 	}
 
 	const pressionSaturante = calculerPressionSaturante(temperature);
