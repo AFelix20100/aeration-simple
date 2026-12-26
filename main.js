@@ -1,5 +1,6 @@
 // main.js
 import { analyserAir, comparerAir, genererRecommandation } from "./moteur.js";
+import { ErreurValidation } from "./erreurs.js";
 
 // Formulaire
 const form = document.getElementById("formulaire");
@@ -30,7 +31,12 @@ form.addEventListener("submit", (event) => {
 		conseil.textContent = recommandation.conseil;
 		message.textContent = recommandation.message;
 	} catch (error) {
-		alert(error.message);
+		if (error instanceof ErreurValidation) {
+			alert(error.message);
+		} else {
+			alert("Une erreur est survenue. Veuillez réessayer plus tard.");
+			console.error(error);
+		}
 		// TODO: Afficher le message d'erreur directement dans la div resultat pour ne pas bloquer la page.
 	}
 });
